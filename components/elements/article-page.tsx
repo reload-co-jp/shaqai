@@ -1,5 +1,6 @@
 import { ReactNode } from "react"
 import { BreadcrumbJsonLd } from "components/elements/breadcrumb"
+import { InArticleAd } from "components/elements/in-article-ad"
 import { RelatedCard } from "components/elements/related-card"
 import { NavLink, FooterLinks } from "components/elements/nav-link"
 import { articles } from "lib/articles"
@@ -110,6 +111,8 @@ export const ArticlePage = ({
         </div>
 
         {children}
+
+        {process.env.NODE_ENV === "production" && <InArticleAd />}
 
         {relatedWords.length > 0 && (
           <div
