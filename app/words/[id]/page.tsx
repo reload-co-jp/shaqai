@@ -4,6 +4,7 @@ import Link from "next/link"
 import { words, getWord, getField, getTranslator } from "lib/db"
 import type { Metadata } from "next"
 import { SourceList } from "components/elements/source-list"
+import { InArticleAd } from "components/elements/in-article-ad"
 import { RelatedCard } from "components/elements/related-card"
 import { NavLink, FooterLinks } from "components/elements/nav-link"
 import { DetailPageLayout } from "components/elements/detail-page-layout"
@@ -293,6 +294,8 @@ const Page: FC<Props> = async ({ params }) => {
             </div>
           ))}
         </div>
+
+        {process.env.NODE_ENV === "production" && <InArticleAd />}
 
         {relatedWords.length > 0 && (
           <div style={{ ...cardStyle, marginTop: "1.5rem" }}>
