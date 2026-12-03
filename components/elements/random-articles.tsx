@@ -13,6 +13,7 @@ export const RandomArticles = ({
   const [picked, setPicked] = useState<Article[]>([])
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- SSRとのhydration不一致回避のためクライアントでのみ抽選
     setPicked([...articles].sort(() => Math.random() - 0.5).slice(0, count))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

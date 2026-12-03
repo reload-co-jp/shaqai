@@ -15,7 +15,9 @@ export const DisplayAd = () => {
   useEffect(() => {
     try {
       ;(window.adsbygoogle = window.adsbygoogle || []).push({})
-    } catch {}
+    } catch {
+      // adsbygoogle 未ロード時は無視
+    }
   }, [pathname])
 
   return (

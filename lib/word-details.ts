@@ -39,7 +39,6 @@ export const getWordSources = (word: Word): Source[] => {
 export const getWordSeo = (word: Word) => {
   const firstMeaning = word.meanings[0]?.ja ?? word.description
   const translatedFrom = `${word.original_word}（${word.language}）`
-  const originSummary = truncate(word.etymology, 60)
   const title = `「${word.japanese_word}」とは？意味・語源・由来｜${word.original_word}の訳語`
   const meaningSummary = truncate(firstMeaning, 60).replace(/。$/, '')
   const description = truncate(
